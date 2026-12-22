@@ -1,19 +1,17 @@
 # Math Kids Game
 
-A playful math-learning game for children, built with TypeScript, Three.js, and Vite. The Android package uses Capacitor to run the web game inside a native Android WebView; this project is not a Kotlin rewrite.
+A playful Persian math-learning game for children, built with TypeScript, Three.js, and Vite. The Android package uses Capacitor to run the web game inside a native Android WebView; this is not a Kotlin rewrite.
 
 ## Requirements
 
 - Node.js 22 or newer
-- pnpm
+- pnpm 10.18.0 (as declared by the project)
 - JDK 21
 - Android Studio and Android SDK Platform 36, including Build Tools and Platform Tools
 
-The Android app supports Android API 24 and later. The project’s compile and target SDK levels are API 36.
+The Android app targets API 36 and supports Android API 24 and later.
 
 ## Setup
-
-Clone the repository and install dependencies from the project root:
 
 ```bash
 git clone https://github.com/Shishavan/math-kids-game.git
@@ -21,10 +19,12 @@ cd math-kids-game
 pnpm install --frozen-lockfile
 ```
 
-Build the web game:
+The usual web commands are:
 
 ```bash
+pnpm dev
 pnpm build
+pnpm test
 ```
 
 ## Android
@@ -35,9 +35,9 @@ Build a debug APK:
 pnpm android:debug
 ```
 
-The expected output is `android/app/build/outputs/apk/debug/app-debug.apk`. The debug APK is for testing and is not suitable for store release.
+The expected output is `android/app/build/outputs/apk/debug/app-debug.apk`. A debug APK is for testing, not store release.
 
-To synchronize the web build with the Android project and open it in Android Studio:
+To synchronize the web build and open the Android project in Android Studio:
 
 ```bash
 pnpm build
@@ -45,16 +45,20 @@ pnpm exec cap sync android
 pnpm exec cap open android
 ```
 
-To build an unsigned Android App Bundle:
+An unsigned Android App Bundle can be requested with:
 
 ```bash
 pnpm android:aab:unsigned
 ```
 
-An unsigned AAB is not ready for Google Play. Store distribution requires a release-signed bundle. Keep signing keys and passwords out of Git; configure them securely in Android Studio or CI.
+Google Play distribution requires a release-signed AAB. Keep signing keys and passwords out of Git; configure them securely in Android Studio or CI.
 
-## Project status
+## Assets
 
-The Android wrapper and build configuration were prepared in the source task, and the web build and 87 tests passed there. An APK/AAB was **not** produced in that environment because the Android SDK and a usable Java compiler toolchain were unavailable. Run the Android commands above on a host configured with the required JDK and Android SDK, then verify the generated artifact before distributing it.
+The four idle companion models used by the app are in `public/companions/`. The additional model source assets are in `public/assets/models/`.
 
-The configured Android application ID is `com.adadworld.numberworld`. Confirm ownership and uniqueness before publishing an app under that ID.
+## Import/build notes
+
+The source and assets were restored from the files available in the referenced project task. That file export did not include every project helper or native wrapper file. In particular, `package.json` and `vite.config.ts` reference helper scripts under `scripts/manus-game-assets/`, `scripts/manus-tuning/`, and `scripts/check-size.mjs` that were not present in the export; the Android export also lacks some standard Gradle wrapper/project files. Therefore, the repository contents are uploaded, but a clean install/build from this GitHub repository has not been verified and may require restoring those omitted files.
+
+The Android build guide is in [`docs/ANDROID_BUILD.md`](docs/ANDROID_BUILD.md). It reports that no APK/AAB was produced in the source environment. Also note that the guide describes Capacitor 8.7.1, while `package.json` declares Capacitor 9.2.x; verify/update the guide and native wrapper before building. The configured Android application ID is `com.adadworld.numberworld`; confirm ownership and uniqueness before store publication.

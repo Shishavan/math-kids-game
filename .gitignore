@@ -1,0 +1,26 @@
+node_modules/
+dist/
+shots/
+/.manus-webdev/preview-identity.json
+# Assets restored from assets.lock.json
+/assets/models/bear-idle.glb
+/assets/models/bear-mascot.glb
+/assets/models/bear-rigged.glb
+/assets/models/monkey-idle.glb
+/assets/models/monkey-mascot.glb
+/assets/models/monkey-rigged.glb
+/assets/models/owl-idle.glb
+/assets/models/owl-mascot.glb
+/assets/models/owl-rigged.glb
+/assets/models/rabbit-idle.glb
+/assets/models/rabbit-mascot.glb
+/assets/models/rabbit-rigged.glb
+# Android build output and machine-local configuration
+android/.gradle/
+android/.idea/
+android/local.properties
+android/build/
+android/app/build/
+android/capacitor-cordova-android-plugins/build/
+*.jks
+*.keystore
