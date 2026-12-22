@@ -8,20 +8,20 @@
     "build": "node scripts/manus-game-assets/restore.mjs && tsc --noEmit && vite build && node scripts/check-size.mjs",
     "preview": "vite preview --config scripts/manus-game-assets/vite.config.mjs --port 4173 --strictPort",
     "typecheck": "tsc --noEmit",
-    "test": "vitest run",
+    "test": "vitest run tests/i18n.test.ts tests/math.test.ts tests/preview.test.mjs tests/progress.test.ts tests/save.test.ts",
     "smoke": "node scripts/smoke.mjs",
     "android:prepare": "pnpm build && cap sync android",
     "android:debug": "pnpm android:prepare && cd android && ./gradlew assembleDebug",
     "android:aab:unsigned": "pnpm android:prepare && cd android && ./gradlew bundleRelease"
   },
   "dependencies": {
-    "@capacitor/android": "^9.2.0",
-    "@capacitor/core": "^9.2.0",
+    "@capacitor/android": "^8.7.1",
+    "@capacitor/core": "^8.7.1",
     "@dimforge/rapier3d-compat": "^0.21.0",
     "three": "^0.186.1"
   },
   "devDependencies": {
-    "@capacitor/cli": "^9.2.0",
+    "@capacitor/cli": "^8.7.1",
     "@types/three": "^0.186.0",
     "playwright": "^1.63.0",
     "typescript": "^5.9.3",
